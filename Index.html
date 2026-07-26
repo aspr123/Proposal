@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Siva ❤️ Pavitra | Forever Begins</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&family=Dancing+Script:wght@700&display=swap" rel="stylesheet">
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    font-family:'Poppins',sans-serif;
+    overflow:hidden;
+    background:#000;
+    color:#fff;
+}
+
+.hero{
+    position:relative;
+    width:100vw;
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    flex-direction:column;
+    text-align:center;
+    background:
+    linear-gradient(rgba(0,0,0,.55),rgba(0,0,0,.7)),
+    url('https://images.unsplash.com/photo-1516589178581-6cd7833ae3b2?q=80&w=1600');
+    background-size:cover;
+    background-position:center;
+}
+
+h1{
+    font-size:5rem;
+    font-family:'Dancing Script',cursive;
+    color:#fff;
+    text-shadow:0 0 20px #ff4da6;
+}
+
+.subtitle{
+    margin-top:15px;
+    font-size:1.3rem;
+}
+
+.message{
+    margin-top:20px;
+    max-width:800px;
+    line-height:1.8;
+    padding:0 20px;
+}
+
+.buttons{
+    margin-top:50px;
+}
+
+button{
+    border:none;
+    cursor:pointer;
+    padding:16px 40px;
+    border-radius:50px;
+    font-size:1.2rem;
+    margin:15px;
+    transition:.3s;
+}
+
+#yesBtn{
+    background:#ff4081;
+    color:#fff;
+    box-shadow:0 0 20px #ff4081;
+}
+
+#yesBtn:hover{
+    transform:scale(1.08);
+}
+
+#noBtn{
+    background:#444;
+    color:#fff;
+}
+
+.quote{
+    margin-top:30px;
+    font-size:1.2rem;
+    min-height:50px;
+    color:#ffd6e7;
+}
+
+.hearts{
+    position:fixed;
+    inset:0;
+    overflow:hidden;
+    pointer-events:none;
+}
+
+.heart{
+    position:absolute;
+    color:#ff4d88;
+    animation:floatUp linear forwards;
+}
+
+@keyframes floatUp{
+    from{
+        transform:translateY(100vh);
+        opacity:1;
+    }
+    to{
+        transform:translateY(-10vh);
+        opacity:0;
+    }
+}
+
+#success{
+    display:none;
+    position:fixed;
+    inset:0;
+    background:#000;
+    z-index:9999;
+    justify-content:center;
+    align-items:center;
+    flex-direction:column;
+    text-align:center;
+}
+
+#success h2{
+    font-size:5rem;
+    color:#ff4081;
+}
+
+#success p{
+    font-size:1.8rem;
+    margin-top:20px;
+}
+
+canvas{
+    position:fixed;
+    inset:0;
+    pointer-events:none;
+}
+</style>
+</head>
+
+<body>
+
+<div class="hearts" id="hearts"></div>
+
+<div class="hero">
+
+    <h1>Siva ❤️ Pavitra</h1>
+
+    <div class="subtitle">
+        A Love Story Written By Destiny ✨
+    </div>
+
+    <div class="message">
+        Dear Pavitra,<br><br>
+
+        Out of billions of people in this world,
+        my heart found you.
+
+        Every smile of yours brightens my day.
+        Every conversation becomes a memory.
+        Every dream includes you.
+
+        You are my today,
+        my tomorrow,
+        and every beautiful moment in between.
+
+        ❤️ Forever Yours,
+        <b>Siva</b>
+    </div>
+
+    <div class="buttons">
+        <button id="yesBtn">YES ❤️</button>
+        <button id="noBtn">NO 😅</button>
+    </div>
+
+    <div class="quote" id="quote">
+        💕 Will You Marry Me? 💕
+    </div>
+
+</div>
+
+<div id="success">
+    <h2>🎉 SHE SAID YES 🎉</h2>
+    <p>💍 Pavitra ❤️ Siva 💍</p>
+    <p>Our Forever Begins Today ❤️</p>
+</div>
+
+<canvas id="fireworks"></canvas>
+
+<script>
+
+const quotes = [
+"❤️ Every love story is beautiful, but ours could be my favorite.",
+"🌹 You are the best thing that ever happened to me.",
+"💕 My heart chooses you today, tomorrow, and always.",
+"✨ I can imagine my future only with you in it.",
+"💖 You make ordinary days magical.",
+"🥰 Every moment with you is my favorite memory.",
+"💍 I promise to love, respect and support you forever.",
+"🌸 You are my today and all of my tomorrows.",
+"❤️ Maybe think once more...",
+"🌹 My answer will always be YOU."
+];
+
+let noCount = 0;
+
+const noBtn = document.getElementById("noBtn");
+const yesBtn = document.getElementById("yesBtn");
+const quoteBox = document.getElementById("quote");
+
+function moveNoButton(){
+
+    const maxX = window.innerWidth - 150;
+    const maxY = window.innerHeight - 100;
+
+    const x = Math.random() * maxX;
+    const y = Math.random() * maxY;
+
+    noBtn.style.position = "fixed";
+    noBtn.style.left = x + "px";
+    noBtn.style.top = y + "px";
+}
+
+noBtn.addEventListener("mouseover", moveNoButton);
+
+noBtn.addEventListener("click", () => {
+
+    quoteBox.innerHTML = quotes[noCount % quotes.length];
+
+    noCount++;
+
+    moveNoButton();
+
+    let size =
+        parseFloat(
+        window.getComputedStyle(yesBtn).fontSize);
+
+    yesBtn.style.fontSize = (size + 3) + "px";
+
+    yesBtn.style.transform =
+        `scale(${1 + noCount * 0.05})`;
+
+    if(noCount % 4 === 0){
+
+        const overlay = document.createElement("div");
+
+        overlay.innerHTML = `
+        <div style="
+            position:fixed;
+            inset:0;
+            background:rgba(0,0,0,.95);
+            display:flex;
+            justify-content:center;
+            align-items:center;
+            flex-direction:column;
+            z-index:99999;
+            text-align:center;
+            padding:30px;
+        ">
+            <h1 style="font-size:3rem;">
+            ❤️ Just One More Question ❤️
+            </h1>
+
+            <p style="
+                margin-top:20px;
+                font-size:1.5rem;">
+                Will You Marry Me?
+            </p>
+
+            <button
+            style="
+            margin-top:30px;
+            padding:15px 30px;
+            border:none;
+            border-radius:40px;
+            background:#ff4081;
+            color:white;"
+            onclick="this.parentElement.parentElement.remove()">
+            Let Me Think Again 💕
+            </button>
+        </div>
+        `;
+
+        document.body.appendChild(overlay);
+    }
+});
+
+yesBtn.addEventListener("click", () => {
+
+    document.getElementById("success").style.display = "flex";
+
+    launchFireworks();
+});
+
+function createHeart(){
+
+    const heart =
+        document.createElement("div");
+
+    heart.className = "heart";
+    heart.innerHTML = "❤️";
+
+    heart.style.left =
+        Math.random() * 100 + "vw";
+
+    heart.style.fontSize =
+        (Math.random()*25+15) + "px";
+
+    heart.style.animationDuration =
+        (Math.random()*4+4) + "s";
+
+    document.getElementById("hearts")
+        .appendChild(heart);
+
+    setTimeout(()=>{
+        heart.remove();
+    },8000);
+}
+
+setInterval(createHeart,250);
+
+const canvas =
+document.getElementById("fireworks");
+
+const ctx =
+canvas.getContext("2d");
+
+canvas.width =
+window.innerWidth;
+
+canvas.height =
+window.innerHeight;
+
+let particles=[];
+
+function launchFireworks(){
+
+    setInterval(()=>{
+
+        for(let i=0;i<120;i++){
+
+            particles.push({
+
+                x:Math.random()*canvas.width,
+
+                y:Math.random()*
+                  (canvas.height/2),
+
+                vx:(Math.random()-0.5)*10,
+
+                vy:(Math.random()-0.5)*10,
+
+                life:100
+
+            });
+        }
+
+    },600);
+
+    animate();
+}
+
+function animate(){
+
+    requestAnimationFrame(animate);
+
+    ctx.clearRect(
+        0,0,
+        canvas.width,
+        canvas.height
+    );
+
+    particles.forEach((p,index)=>{
+
+        p.x += p.vx;
+        p.y += p.vy;
+        p.life--;
+
+        ctx.beginPath();
+
+        ctx.arc(
+            p.x,
+            p.y,
+            3,
+            0,
+            Math.PI*2
+        );
+
+        ctx.fillStyle =
+        `hsl(${Math.random()*360},
+        100%,50%)`;
+
+        ctx.fill();
+
+        if(p.life <= 0){
+            particles.splice(index,1);
+        }
+
+    });
+}
+
+window.addEventListener("resize",()=>{
+
+    canvas.width =
+    window.innerWidth;
+
+    canvas.height =
+    window.innerHeight;
+});
+
+</script>
+
+</body>
+</html>
